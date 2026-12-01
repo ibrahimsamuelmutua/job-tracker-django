@@ -118,6 +118,12 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 
+
+LOGIN_URL = 'tracker:login' # LOGIN_URL is where @login_required sends people who aren't logged in
+LOGIN_REDIRECT_URL = 'tracker:dashboard' # LOGIN_REDIRECT_URL is where users go after a successful login
+LOGOUT_REDIRECT_URL = 'tracker:login'
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
@@ -126,3 +132,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+

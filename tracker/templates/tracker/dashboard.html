@@ -1,0 +1,8 @@
+<h1>Dashboard</h1>
+
+<form method="post" action="{% url 'tracker:logout' %}">
+  {% csrf_token %}
+  <button type="submit">Log out</button>
+</form>
+
+<p>Welcome, {{ user.username }}!</p>
