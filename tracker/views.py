@@ -53,3 +53,12 @@ def application_update(request, pk):
     else:
         form = ApplicationForm(instance=application)
     return render(request, 'tracker/application_form.html', {'form': form})
+
+
+@login_required
+def application_delete(request, pk):
+    application = get_object_or_404(Application, pk=pk, owner=request.user)
+    if request.method == 'POST':
+        application.delete()
+        return redirect('tracker:dashboard')
+    return render(request, 'tracker/application_confirm_delete.html', {'application': application})

@@ -14,6 +14,7 @@
         - {{ app.get_status_display }}
         ({{ app.date_applied }})
         <a href="{% url 'tracker:application_update' app.pk %}">Edit</a>
+        <a href="{% url 'tracker:application_delete' app.pk %}">Delete</a>
       </li>
     {% endfor %}
   </ul>

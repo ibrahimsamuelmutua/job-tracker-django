@@ -12,5 +12,6 @@ urlpatterns = [
     path('', views.dashboard, name='dashboard'), # Note there's no .as_view() here, because this is a function, not a class.
     path('applications/<int:pk>/edit/', views.application_update, name='application_update'),
     path('applications/new/', views.application_create, name='application_create'),
+    path('applications/<int:pk>/delete/', views.application_delete, name='application_delete'),
 ]
 
