@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import Application
+from .forms import ApplicationForm
+
  
 
 # Create your views here.
@@ -26,4 +28,15 @@ def register(request):
         form = UserCreationForm()
     return render(request, 'tracker/register.html',{'form':form})
 
-
+@login_required
+def application_create(request):
+    if request.method == 'POST':
+        form = ApplicationForm(request.POST)
+        if form.is_valid():
+            application = form.save(commit=False)
+            application.owner = request.user
+            application.save()
+            return redirect('tracker:dashboard')
+    else:
+        form = ApplicationForm()
+    return render(request, 'tracker/application_form.html', {'form': form})
