@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from .models import Application
  
 
 # Create your views here.
@@ -9,9 +10,9 @@ from django.contrib.auth import login
 
 
 @login_required
-
 def dashboard(request):
-    return render(request,'tracker/dashboard.html')
+    applications = Application.objects.filter(owner=request.user)
+    return render(request, 'tracker/dashboard.html', {'applications': applications})
 
 
 def register(request):
