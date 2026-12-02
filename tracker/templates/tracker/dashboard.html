@@ -13,6 +13,7 @@
         {{ app.role }} at {{ app.company }}
         - {{ app.get_status_display }}
         ({{ app.date_applied }})
+        <a href="{% url 'tracker:application_update' app.pk %}">Edit</a>
       </li>
     {% endfor %}
   </ul>

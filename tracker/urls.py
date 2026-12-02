@@ -10,6 +10,7 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('register/', views.register, name='register'),
     path('', views.dashboard, name='dashboard'), # Note there's no .as_view() here, because this is a function, not a class.
+    path('applications/<int:pk>/edit/', views.application_update, name='application_update'),
     path('applications/new/', views.application_create, name='application_create'),
 ]
 
