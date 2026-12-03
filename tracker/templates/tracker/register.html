@@ -1,9 +1,15 @@
-<h1>Register</h1>
+{% extends 'tracker/base.html' %}
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Create account</button>
-</form>
+{% block title %}Register{% endblock %}
 
-<p>Already have an account? <a href="{% url 'tracker:login' %}">Log in</a></p>
+{% block content %}
+  <h1>Register</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create account</button>
+  </form>
+
+  <p>Already have an account? <a href="{% url 'tracker:login' %}">Log in</a></p>
+{% endblock %}
