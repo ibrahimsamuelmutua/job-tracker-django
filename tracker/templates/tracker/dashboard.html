@@ -8,14 +8,17 @@
   <p><a href="{% url 'tracker:application_create' %}">+ Add application</a></p>
 
   {% if applications %}
-    <ul>
+    <ul class="app-list">
       {% for app in applications %}
         <li>
-          {{ app.role }} at {{ app.company }}
-          - {{ app.get_status_display }}
-          ({{ app.date_applied }})
-          <a href="{% url 'tracker:application_update' app.pk %}">Edit</a>
-          <a href="{% url 'tracker:application_delete' app.pk %}">Delete</a>
+          <div>
+            <strong>{{ app.role }}</strong> at {{ app.company }}<br>
+            {{ app.get_status_display }} - {{ app.date_applied }}
+          </div>
+          <div class="actions">
+            <a href="{% url 'tracker:application_update' app.pk %}">Edit</a>
+            <a href="{% url 'tracker:application_delete' app.pk %}">Delete</a>
+          </div>
         </li>
       {% endfor %}
     </ul>
