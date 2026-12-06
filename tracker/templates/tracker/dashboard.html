@@ -7,6 +7,8 @@
   <h2>Your applications</h2>
   <p><a href="{% url 'tracker:application_create' %}">+ Add application</a></p>
   <form method="get" class="filter-form">
+    <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Search company or role">
+
     <label for="status">Filter by status:</label>
     <select name="status" id="status">
       <option value="">All</option>
@@ -17,6 +19,7 @@
       {% endfor %}
     </select>
     <button type="submit">Filter</button>
+    <a href="{% url 'tracker:dashboard' %}">Clear</a>
   </form>
 
   {% if applications %}

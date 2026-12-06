@@ -4,13 +4,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import Application
 from .forms import ApplicationForm
+from django.db.models import Q
 
 
  
 
 # Create your views here.
-
-
 
 @login_required
 def dashboard(request):
@@ -20,10 +19,17 @@ def dashboard(request):
     if status:
         applications = applications.filter(status=status)
 
+    query = request.GET.get('q')
+    if query:
+        applications = applications.filter(
+            Q(company__icontains=query) | Q(role__icontains=query)
+        )
+
     context = {
         'applications': applications,
         'statuses': Application.Status.choices,
         'selected_status': status,
+        'query': query,
     }
     return render(request, 'tracker/dashboard.html', context)
 

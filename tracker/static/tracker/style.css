@@ -122,3 +122,11 @@ nav button {
 .filter-form select {
   width: auto;
 }
+.filter-form input[type="text"] {
+  width: auto;
+  flex: 1;
+}
+
+.filter-form a {
+  color: #1f3a5f;
+}
