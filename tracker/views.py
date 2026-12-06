@@ -10,10 +10,19 @@ from django.db.models import Q
  
 
 # Create your views here.
-
+@login_required
 @login_required
 def dashboard(request):
-    applications = Application.objects.filter(owner=request.user)
+    user_applications = Application.objects.filter(owner=request.user)
+
+    counts = []
+    for value, label in Application.Status.choices:
+        counts.append({
+            'label': label,
+            'count': user_applications.filter(status=value).count(),
+        })
+
+    applications = user_applications
 
     status = request.GET.get('status')
     if status:
@@ -27,6 +36,7 @@ def dashboard(request):
 
     context = {
         'applications': applications,
+        'counts': counts,
         'statuses': Application.Status.choices,
         'selected_status': status,
         'query': query,
