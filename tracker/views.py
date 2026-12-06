@@ -15,7 +15,17 @@ from .forms import ApplicationForm
 @login_required
 def dashboard(request):
     applications = Application.objects.filter(owner=request.user)
-    return render(request, 'tracker/dashboard.html', {'applications': applications})
+
+    status = request.GET.get('status')
+    if status:
+        applications = applications.filter(status=status)
+
+    context = {
+        'applications': applications,
+        'statuses': Application.Status.choices,
+        'selected_status': status,
+    }
+    return render(request, 'tracker/dashboard.html', context)
 
 
 def register(request):
